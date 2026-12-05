@@ -6,12 +6,8 @@ Most of the Atom user and developer documentation is contained in the [Atom Flig
 
 ## Build documentation
 
-Instructions for building Atom on various platforms from source.
-
-* Moved to [the Flight Manual](https://flight-manual.atom.io/hacking-atom/sections/hacking-on-atom-core/)
-    * Linux
-    * macOS
-    * Windows
+[Building and debugging Photon](./building.md): requirements, build, dev build, specs and
+debugging the main and renderer processes.
 
 ## Other documentation
 

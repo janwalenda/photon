@@ -6,7 +6,8 @@ Thumbs.db
 .project
 .svn
 .nvm-version
-.vscode
+.vscode/*
+!.vscode/launch.json
 .python-version
 node_modules
 *.log

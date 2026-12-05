@@ -75,9 +75,8 @@ repeat these steps to upgrade to future releases.
 
 ## Building
 
-- [Linux](https://flight-manual.atom.io/hacking-atom/sections/hacking-on-atom-core/#platform-linux)
-- [macOS](https://flight-manual.atom.io/hacking-atom/sections/hacking-on-atom-core/#platform-mac)
-- [Windows](https://flight-manual.atom.io/hacking-atom/sections/hacking-on-atom-core/#platform-windows)
+See [docs/building.md](docs/building.md) for building, running, testing and debugging Photon
+from source.
 
 ## Discussion
 
