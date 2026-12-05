@@ -1,0 +1,92 @@
+{
+  // Debug configurations for Photon. See docs/building.md ("Debugging").
+  // All configurations start the dev build in out/ (create it with script/build)
+  // and load the source code from this repository (--resource-path).
+  //
+  // Ports: 9231 for the main-process inspector, 9223 for the renderer
+  // (Chrome DevTools protocol). 9229 and 9222 are avoided because other tools
+  // often use them.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Photon: Main process",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "${workspaceFolder}/out/Atom Dev.app/Contents/MacOS/Atom Dev",
+      "runtimeArgs": [
+        "--dev",
+        "--foreground",
+        "--resource-path=${workspaceFolder}",
+        "--inspect-brk=9231",
+        "--remote-debugging-port=9223"
+      ],
+      "attachSimplePort": 9231,
+      "continueOnAttach": true,
+      "env": {
+        // VS Code terminals set this, which would start the app as plain Node.
+        "ELECTRON_RUN_AS_NODE": null
+      },
+      "outputCapture": "std",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Photon: Attach to renderer",
+      "type": "chrome",
+      "request": "attach",
+      "address": "127.0.0.1",
+      "port": 9223,
+      "urlFilter": "file://*/static/index.html",
+      "webRoot": "${workspaceFolder}",
+      "timeout": 30000,
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Spec: main process (current file)",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "${workspaceFolder}/out/Atom Dev.app/Contents/MacOS/Atom Dev",
+      "runtimeArgs": [
+        "--resource-path=${workspaceFolder}",
+        "--test",
+        "--main-process",
+        "${file}",
+        "--inspect-brk=9231"
+      ],
+      "attachSimplePort": 9231,
+      "continueOnAttach": true,
+      "env": {
+        "ELECTRON_RUN_AS_NODE": null,
+        // Keep the specs away from your own ~/.atom.
+        "ATOM_HOME": "${workspaceFolder}/out/atom-home-spec"
+      },
+      "outputCapture": "std",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Spec: renderer (current file, no breakpoints)",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "${workspaceFolder}/out/Atom Dev.app/Contents/MacOS/Atom Dev",
+      "runtimeArgs": [
+        "--resource-path=${workspaceFolder}",
+        "--test",
+        "${file}",
+        "--inspect=9231"
+      ],
+      "attachSimplePort": 9231,
+      "env": {
+        "ELECTRON_RUN_AS_NODE": null,
+        "ATOM_HOME": "${workspaceFolder}/out/atom-home-spec"
+      },
+      "outputCapture": "std",
+      "skipFiles": ["<node_internals>/**"]
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Photon: Main + renderer",
+      "configurations": ["Photon: Main process", "Photon: Attach to renderer"],
+      "stopAll": true
+    }
+  ]
+}
